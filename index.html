@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CloudPilot — a clean, responsive cloud operations dashboard concept.">
+  <title>CloudPilot — Cloud Operations</title>
+  <style>
+    :root{--bg:#f5f7fb;--surface:#fff;--ink:#172033;--muted:#68748a;--line:#e7ebf2;--blue:#5268f5;--blue2:#e9edff;--green:#15966a;--amber:#d58a22;--shadow:0 14px 40px rgba(28,42,76,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+    button{font:inherit;cursor:pointer}.app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
+    aside{background:#111a2d;color:#d9e0f0;padding:26px 18px;display:flex;flex-direction:column;gap:30px}
+    .brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-weight:750;font-size:19px;color:white;letter-spacing:-.5px}
+    .brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#8d9aff,#4d5de8);display:grid;place-items:center;color:white;font-weight:900}
+    .nav-label{font-size:10px;letter-spacing:1.5px;color:#7e8aa4;padding:0 12px;margin-bottom:8px}
+    nav{display:grid;gap:5px}.nav-link{border:0;background:transparent;color:#aeb9cf;text-align:left;padding:11px 12px;border-radius:10px;display:flex;align-items:center;gap:12px}
+    .nav-link.active,.nav-link:hover{background:#25314b;color:white}.nav-icon{width:18px;text-align:center;font-size:16px}
+    .side-bottom{margin-top:auto;background:#1c2942;border:1px solid #2b3955;border-radius:14px;padding:15px}
+    .side-bottom p{font-size:12px;color:#aab6cc;margin:5px 0 12px}.upgrade{border:0;background:#e7ebff;color:#3549d8;border-radius:8px;padding:8px 12px;font-weight:700;width:100%}
+    main{padding:28px 36px 40px;max-width:1600px;width:100%;margin:auto}
+    .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}
+    .crumb{color:var(--muted);font-size:13px}.crumb strong{color:var(--ink)}
+    .top-actions{display:flex;align-items:center;gap:12px}.icon-btn{border:1px solid var(--line);background:var(--surface);width:39px;height:39px;border-radius:11px;color:var(--muted)}
+    .avatar{width:38px;height:38px;border-radius:50%;background:#dfe5ff;color:#4355d9;display:grid;place-items:center;font-weight:800}
+    .welcome{display:flex;justify-content:space-between;align-items:end;gap:18px;margin-bottom:24px}.welcome h1{font-size:27px;letter-spacing:-1px;margin:0 0 5px}.welcome p{color:var(--muted);margin:0}
+    .date-pill{background:var(--surface);border:1px solid var(--line);padding:9px 13px;border-radius:10px;color:var(--muted);font-size:12px}
+    .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:18px}
+    .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:19px;box-shadow:var(--shadow)}
+    .metric-head{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.metric-icon{width:34px;height:34px;border-radius:10px;background:var(--blue2);display:grid;place-items:center;color:var(--blue)}
+    .metric-value{font-size:28px;font-weight:750;letter-spacing:-1px;margin:13px 0 4px}.metric-foot{font-size:11px;color:var(--muted)}.positive{color:var(--green);font-weight:700}
+    .content-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,1fr);gap:18px}
+    .card-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.card-title h2{font-size:15px;margin:0}.card-title span{font-size:12px;color:var(--muted)}
+    .chart-legend{display:flex;gap:18px;color:var(--muted);font-size:11px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;background:var(--blue)}.dot.purple{background:#a78bfa}
+    .chart{height:190px;position:relative;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to bottom,transparent 0,transparent 46px,var(--line) 47px,var(--line) 48px)}
+    .chart svg{width:100%;height:100%;overflow:visible}.chart-labels{display:flex;justify-content:space-between;color:#929bad;font-size:10px;padding-top:9px}
+    .status-list{display:grid;gap:16px}.status-row{display:flex;align-items:center;justify-content:space-between;gap:12px}.service{display:flex;align-items:center;gap:10px}.service-icon{width:34px;height:34px;border-radius:10px;background:#f0f3fa;display:grid;place-items:center}.service strong{display:block;font-size:12px}.service small{color:var(--muted);font-size:10px}
+    .status{font-size:10px;font-weight:700;color:var(--green);background:#e7f7f0;padding:5px 8px;border-radius:20px}.status.warn{color:var(--amber);background:#fff4df}
+    .table-card{margin-top:18px}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:540px}th{text-align:left;color:#8993a6;font-size:10px;font-weight:650;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:13px 8px;border-bottom:1px solid #f0f2f6;font-size:12px}tr:last-child td{border-bottom:0}.project{font-weight:650}.env{color:var(--muted)}
+    .deploy{border:0;background:var(--blue);color:white;border-radius:9px;padding:9px 13px;font-size:12px;font-weight:700}.deploy:hover{background:#4054e8}
+    .toast{position:fixed;right:22px;bottom:22px;background:#172033;color:white;padding:12px 17px;border-radius:11px;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none;font-size:13px}.toast.show{opacity:1;transform:translateY(0)}
+    .menu-toggle{display:none}
+    @media(max-width:1050px){.metrics{grid-template-columns:repeat(2,1fr)}.content-grid{grid-template-columns:1fr}}
+    @media(max-width:700px){.app{grid-template-columns:1fr}aside{position:fixed;z-index:5;inset:0 auto 0 0;width:248px;transform:translateX(-105%);transition:.25s;box-shadow:var(--shadow)}aside.open{transform:translateX(0)}main{padding:18px 15px 30px}.menu-toggle{display:inline-grid;place-items:center}.topbar{margin-bottom:22px}.welcome{align-items:start;flex-direction:column}.welcome h1{font-size:23px}.date-pill{display:none}.metrics{gap:10px}.card{padding:15px}.metric-value{font-size:24px}.top-actions{gap:7px}}
+    @media(max-width:390px){.metrics{grid-template-columns:1fr}.metric-value{margin:7px 0 2px}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside id="sidebar">
+    <div class="brand"><span class="brand-mark">C</span> cloudpilot</div>
+    <div><div class="nav-label">WORKSPACE</div><nav>
+      <button class="nav-link active" data-page="Overview"><span class="nav-icon">▦</span>Overview</button>
+      <button class="nav-link" data-page="Infrastructure"><span class="nav-icon">▤</span>Infrastructure</button>
+      <button class="nav-link" data-page="Deployments"><span class="nav-icon">⇧</span>Deployments</button>
+      <button class="nav-link" data-page="Monitoring"><span class="nav-icon">◷</span>Monitoring</button>
+    </nav></div>
+    <div><div class="nav-label">MANAGEMENT</div><nav>
+      <button class="nav-link" data-page="Team"><span class="nav-icon">♙</span>Team members</button>
+      <button class="nav-link" data-page="Settings"><span class="nav-icon">⚙</span>Settings</button>
+    </nav></div>
+    <div class="side-bottom"><strong>Need more capacity?</strong><p>Explore plans built for growing teams.</p><button class="upgrade" id="upgradeBtn">Explore plans ↗</button></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <div style="display:flex;align-items:center;gap:12px"><button class="icon-btn menu-toggle" id="menuBtn" aria-label="Open menu">☰</button><div class="crumb">Workspace / <strong id="crumbPage">Overview</strong></div></div>
+      <div class="top-actions"><button class="icon-btn" id="helpBtn" aria-label="Help">?</button><button class="icon-btn" id="bellBtn" aria-label="Notifications">♧</button><div class="avatar" title="Gopi">G</div></div>
+    </header>
+    <section class="welcome"><div><h1 id="pageTitle">Good morning, Gopi 👋</h1><p>Here’s what’s happening with your cloud infrastructure today.</p></div><div class="date-pill" id="today"></div></section>
+    <section class="metrics">
+      <article class="card"><div class="metric-head">Total servers <span class="metric-icon">▣</span></div><div class="metric-value">24</div><div class="metric-foot"><span class="positive">↑ 2</span> from last month</div></article>
+      <article class="card"><div class="metric-head">Healthy services <span class="metric-icon">♡</span></div><div class="metric-value">98.6%</div><div class="metric-foot"><span class="positive">↑ 0.8%</span> uptime this month</div></article>
+      <article class="card"><div class="metric-head">Deployments <span class="metric-icon">⇧</span></div><div class="metric-value">146</div><div class="metric-foot"><span class="positive">↑ 12.4%</span> this month</div></article>
+      <article class="card"><div class="metric-head">Monthly spend <span class="metric-icon">＄</span></div><div class="metric-value">$2,840</div><div class="metric-foot"><span class="positive">↓ 4.2%</span> vs last month</div></article>
+    </section>
+    <section class="content-grid">
+      <article class="card"><div class="card-title"><h2>Infrastructure usage</h2><div class="chart-legend"><span><i class="dot"></i>CPU</span><span><i class="dot purple"></i>Memory</span></div></div>
+        <div class="chart"><svg viewBox="0 0 650 190" preserveAspectRatio="none" role="img" aria-label="CPU and memory usage trend">
+          <defs><linearGradient id="fillBlue" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#5268f5" stop-opacity=".2"/><stop offset="1" stop-color="#5268f5" stop-opacity="0"/></linearGradient></defs>
+          <path d="M0 130 C35 125 45 75 90 92 S145 132 185 105 S245 50 280 74 S330 120 370 91 S430 42 465 64 S520 115 555 78 S610 55 650 42 L650 190 L0 190Z" fill="url(#fillBlue)"/>
+          <path d="M0 130 C35 125 45 75 90 92 S145 132 185 105 S245 50 280 74 S330 120 370 91 S430 42 465 64 S520 115 555 78 S610 55 650 42" fill="none" stroke="#5268f5" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          <path d="M0 155 C40 145 55 130 90 140 S150 155 185 133 S245 115 280 125 S330 145 370 130 S430 100 465 115 S520 145 555 125 S610 115 650 105" fill="none" stroke="#a78bfa" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+        </svg></div><div class="chart-labels"><span>09:00</span><span>10:00</span><span>11:00</span><span>12:00</span><span>13:00</span><span>14:00</span><span>15:00</span></div>
+      </article>
+      <article class="card"><div class="card-title"><h2>Service health</h2><span>Live status</span></div><div class="status-list">
+        <div class="status-row"><div class="service"><span class="service-icon">☁</span><div><strong>API Gateway</strong><small>Production · us-east-1</small></div></div><span class="status">Healthy</span></div>
+        <div class="status-row"><div class="service"><span class="service-icon">▦</span><div><strong>Web application</strong><small>Production · ap-south-1</small></div></div><span class="status">Healthy</span></div>
+        <div class="status-row"><div class="service"><span class="service-icon">◈</span><div><strong>PostgreSQL DB</strong><small>Primary · us-east-1</small></div></div><span class="status">Healthy</span></div>
+        <div class="status-row"><div class="service"><span class="service-icon">⇄</span><div><strong>Worker queue</strong><small>Background jobs</small></div></div><span class="status warn">Degraded</span></div>
+      </div></article>
+    </section>
+    <section class="card table-card"><div class="card-title"><h2>Recent deployments</h2><button class="deploy" id="deployBtn">＋ New deployment</button></div><div class="table-wrap"><table><thead><tr><th>PROJECT</th><th>ENVIRONMENT</th><th>BRANCH</th><th>COMMIT</th><th>STATUS</th></tr></thead><tbody>
+      <tr><td class="project">customer-portal</td><td class="env">Production</td><td>main</td><td><code>a83f92c</code></td><td><span class="status">Successful</span></td></tr>
+      <tr><td class="project">payment-service</td><td class="env">Staging</td><td>develop</td><td><code>c14bd71</code></td><td><span class="status">Successful</span></td></tr>
+      <tr><td class="project">notification-api</td><td class="env">Production</td><td>release/v2</td><td><code>f09a2e4</code></td><td><span class="status warn">In progress</span></td></tr>
+      <tr><td class="project">admin-dashboard</td><td class="env">Development</td><td>feature/ui</td><td><code>8be31d0</code></td><td><span class="status">Successful</span></td></tr>
+    </tbody></table></div></section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+  const toastEl=document.getElementById('toast');let toastTimer;
+  function toast(message){toastEl.textContent=message;toastEl.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastEl.classList.remove('show'),2600)}
+  document.getElementById('today').textContent=new Intl.DateTimeFormat('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).format(new Date());
+  document.querySelectorAll('.nav-link').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav-link').forEach(x=>x.classList.remove('active'));btn.classList.add('active');const page=btn.dataset.page;document.getElementById('crumbPage').textContent=page;document.getElementById('pageTitle').textContent=page==='Overview'?'Good morning, Gopi 👋':page;document.getElementById('sidebar').classList.remove('open');if(page!=='Overview')toast(page+' view selected — demo interface');}));
+  document.getElementById('deployBtn').addEventListener('click',()=>toast('Deployment request created (demo)'));
+  document.getElementById('upgradeBtn').addEventListener('click',()=>toast('Plan options will be available soon'));
+  document.getElementById('helpBtn').addEventListener('click',()=>toast('Help center — demo interface'));
+  document.getElementById('bellBtn').addEventListener('click',()=>toast('You are all caught up!'));
+  document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('sidebar').classList.toggle('open'));
+</script>
+</body>
+</html>
